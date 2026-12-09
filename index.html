@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps</title>
+<style>
+  :root { color-scheme: light dark; --card: #f4f5f7; --muted: #666; --accent: #1f6feb; }
+  @media (prefers-color-scheme: dark) { :root { --card: #1c2128; --muted: #9aa4af; --accent: #4493f8; } }
+  body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 40rem; padding: 1rem; }
+  h1 { font-size: 1.5rem; }
+  ul { list-style: none; padding: 0; }
+  li { background: var(--card); border-radius: 12px; padding: 1rem; margin-bottom: .75rem; display: flex; align-items: center; gap: 1rem; }
+  .info { flex: 1; min-width: 0; }
+  .name { font-weight: 600; color: inherit; text-decoration: none; }
+  .desc, .build { color: var(--muted); font-size: .875rem; margin-top: .25rem; }
+  .download { background: var(--accent); color: #fff; padding: .6rem 1rem; border-radius: 8px; text-decoration: none; font-weight: 600; white-space: nowrap; }
+</style>
+</head>
+<body>
+<h1>Apps</h1>
+<p class="desc">Simple, private Android apps. Each button downloads the newest signed APK.</p>
+<ul id="apps"></ul>
+<script>
+  const owner = "jayveerraj";
+  const apps = [
+    ["DocViewer", "Office document viewer (DOCX, XLSX, PPTX, ODT, ODS, ODP)"],
+    ["EbookReader", "eBook (EPUB) reader"],
+    ["PDFReader", "PDF viewer"],
+    ["Radio", "Internet radio with over 50,000 stations"],
+    ["MusicPlayer", "Simple, rational music player"],
+    ["TV", "Live TV for Indian Gujarati, Hindi and English channels"],
+  ];
+  const list = document.getElementById("apps");
+  for (const [name, description] of apps) {
+    const item = document.createElement("li");
+    item.innerHTML = `
+      <div class="info">
+        <a class="name" href="https://github.com/${owner}/${name}"></a>
+        <div class="desc"></div>
+        <div class="build"></div>
+      </div>
+      <a class="download" href="https://github.com/${owner}/${name}/releases/latest/download/${name}.apk">Download</a>`;
+    item.querySelector(".name").textContent = name;
+    item.querySelector(".desc").textContent = description;
+    list.appendChild(item);
+
+    // Shows when the APK was built; the download link works even if this lookup fails.
+    const build = item.querySelector(".build");
+    fetch(`https://api.github.com/repos/${owner}/${name}/releases/tags/latest-build`)
+      .then((response) => response.ok ? response.json() : Promise.reject())
+      .then((release) => {
+        const apk = release.assets.find((asset) => asset.name === `${name}.apk`);
+        if (!apk) return;
+        const date = new Date(apk.updated_at).toLocaleString();
+        build.textContent = `Built ${date} · ${(apk.size / 1048576).toFixed(1)} MB`;
+      })
+      .catch(() => {});
+  }
+</script>
+</body>
+</html>

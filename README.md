@@ -1,0 +1,18 @@
+# Apps
+
+Download the newest signed APK of each app: **[jayveerraj.github.io/apps](https://jayveerraj.github.io/apps/)**
+
+| App | Description | Download |
+| --- | --- | --- |
+| [DocViewer](https://github.com/jayveerraj/DocViewer) | Office document viewer (DOCX, XLSX, PPTX, ODT, ODS, ODP) | [DocViewer.apk](https://github.com/jayveerraj/DocViewer/releases/latest/download/DocViewer.apk) |
+| [EbookReader](https://github.com/jayveerraj/EbookReader) | eBook (EPUB) reader | [EbookReader.apk](https://github.com/jayveerraj/EbookReader/releases/latest/download/EbookReader.apk) |
+| [PDFReader](https://github.com/jayveerraj/PDFReader) | PDF viewer | [PDFReader.apk](https://github.com/jayveerraj/PDFReader/releases/latest/download/PDFReader.apk) |
+| [Radio](https://github.com/jayveerraj/Radio) | Internet radio with over 50,000 stations | [Radio.apk](https://github.com/jayveerraj/Radio/releases/latest/download/Radio.apk) |
+| [MusicPlayer](https://github.com/jayveerraj/MusicPlayer) | Simple, rational music player | [MusicPlayer.apk](https://github.com/jayveerraj/MusicPlayer/releases/latest/download/MusicPlayer.apk) |
+| [TV](https://github.com/jayveerraj/TV) | Live TV for Indian Gujarati, Hindi and English channels | [TV.apk](https://github.com/jayveerraj/TV/releases/latest/download/TV.apk) |
+
+## How it works
+
+Every app's `Android Build` workflow has a `publish` job. After a signed build on the main branch (`dev` for MusicPlayer), it checks the APK signature and replaces the APK in that repository's `latest-build` release. The links above always point to the newest one, so this list never needs to be updated.
+
+To add an app, add the same `publish` job to its workflow and add a row here, in [index.html](index.html) and in the [profile README](https://github.com/jayveerraj/jayveerraj).
