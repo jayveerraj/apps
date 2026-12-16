@@ -15,6 +15,6 @@ Download the newest signed APK of each app: **[jayveerraj.github.io/apps](https:
 
 ## How it works
 
-Every app's `Android Build` workflow has a `publish` job. After a signed build on the main branch (`dev` for MusicPlayer), it checks the APK signature and replaces the APK in that repository's `latest-build` release. The links above always point to the newest one, so this list never needs to be updated.
+Every app's `Android Build` workflow has a `publish` job. After a signed build on the main branch, it checks the APK signature and replaces the APK in that repository's `latest-build` release. The release is titled with the app version and lists the commits since the previous build. The links above always point to the newest one, so this list never needs to be updated.
 
 To add an app, add the same `publish` job to its workflow and add a row here, in [index.html](index.html) and in the [profile README](https://github.com/jayveerraj/jayveerraj).
