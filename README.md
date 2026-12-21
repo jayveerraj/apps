@@ -14,6 +14,7 @@ Download the newest signed APK of each app: **[jayveerraj.github.io/apps](https:
 | [Phone](https://github.com/jayveerraj/Phone) | Phone app with full-screen calls, auto call recording, quick SMS/WhatsApp replies and SpamWall blocking | [Phone.apk](https://github.com/jayveerraj/Phone/releases/latest/download/Phone.apk) |
 | [Messages](https://github.com/jayveerraj/Messages) | SMS and MMS app that warns about scam messages and links, with SpamWall blocking | [Messages.apk](https://github.com/jayveerraj/Messages/releases/latest/download/Messages.apk) |
 | [Gallery](https://github.com/jayveerraj/Gallery) | Photo and video gallery with albums, bin and no internet permission | [Gallery.apk](https://github.com/jayveerraj/Gallery/releases/latest/download/Gallery.apk) |
+| [OfflineTalk](https://github.com/jayveerraj/OfflineTalk) | Walkie-talkie, chat & find friends without internet: push-to-talk, group video calls, people finder with offline map | [OfflineTalk.apk](https://github.com/jayveerraj/OfflineTalk/releases/latest/download/OfflineTalk.apk) |
 
 ## How it works
 
